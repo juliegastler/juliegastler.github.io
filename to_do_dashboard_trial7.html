@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>To-Do Dashboard</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:light;--bg:#f5f6fa;--card:#fff;--ink:#202637;--muted:#596579;--line:#d8deea;--accent:#315a99;--red:#c51e3a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{background:#202e49;color:white;padding:22px clamp(18px,3vw,48px)}h1{margin:0 0 5px;font-size:clamp(24px,3vw,34px)}header p{margin:0;color:#d7e0f0}.wrap{max-width:1600px;margin:auto;padding:22px clamp(12px,2.4vw,36px) 80px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:18px}.toolbar .spacer{flex:1}button,.file-label{font:inherit;border:1px solid #b9c4d6;background:white;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)}button:hover,.file-label:hover{background:#eef3fb}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #719bdf;outline-offset:2px}.primary{background:#315a99;color:white;border-color:#315a99}.primary:hover{background:#254778}.danger{color:#a81934}.hint{font-size:13px;color:var(--muted);margin:8px 0 20px}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}#teaching{grid-template-columns:repeat(4,minmax(0,1fr))}details.panel,details.wide{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #22304b0b}summary{cursor:pointer;font-size:17px;font-weight:700;padding:15px 17px;background:#fdfdff;list-style-position:inside}summary::marker{color:var(--accent)}.panel-body{padding:6px 16px 16px;border-top:1px solid var(--line)}.task{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #eef0f5}.task input[type=checkbox]{width:19px;height:19px;flex-shrink:0;accent-color:#315a99;cursor:pointer;margin-top:2px}.task-text{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}.task.done .task-text{text-decoration:line-through;color:#7a8392}.iconbtn{padding:2px 5px;border:0;background:transparent;font-size:19px;line-height:1.2}.iconbtn.star{font-size:30px;line-height:1;min-width:38px;min-height:38px}.drag-handle{font-size:20px;cursor:grab;touch-action:none;color:#64748b;user-select:none;padding:4px 2px;border:0;background:transparent}.drag-handle:active{cursor:grabbing}.task.dragging{opacity:.35}.task.drop-before{box-shadow:inset 0 3px #315a99}.task.drop-after{box-shadow:inset 0 -3px #315a99}details.panel.panel-drop-target{outline:3px dashed #315a99;outline-offset:2px}details.panel.panel-drop-target>summary{background:#e8f0ff}.star{color:#a5adba}.star.on{color:var(--red)}.star:hover{background:#f7e9ec}.editbtn{font-size:14px;color:#586783}.deletebtn{font-size:17px;color:#9a4050}.addline{display:flex;gap:7px;margin-top:13px}.addline input,.addline textarea,.cell-input{font:inherit;border:1px solid #bbc5d3;border-radius:7px;padding:9px;min-width:0;flex:1}.addline button{white-space:nowrap}.sectiontitle{font-size:21px;margin:28px 0 12px}.wide{margin:16px 0}.wide .inner{padding:15px;border-top:1px solid var(--line)}.table-scroll{overflow-x:auto}.grade-table{border-collapse:collapse;width:100%;min-width:680px}.grade-table th,.grade-table td{border:1px solid var(--line);padding:8px;text-align:center}.grade-table th{background:#edf1f8}.grade-table th:first-child,.grade-table td:first-child{text-align:left;min-width:240px}.grade-table input[type=checkbox]{width:19px;height:19px;accent-color:#315a99}.grade-table tr:nth-child(even) td{background:#fafbfe}.grade-table tr.finished td:first-child{text-decoration:line-through;color:#778293}.grade-pair{display:flex;justify-content:center;gap:14px;align-items:center}.grade-pair label{display:flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap}.grade-pair input{margin:0}.grade-table.fresh-table th:first-child{min-width:190px}.grade-table.fresh-table{min-width:850px}.plan-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.plan-controls input,.plan-controls select{font:inherit;padding:8px;border:1px solid #bbc5d3;border-radius:7px}.plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.calendar-settings{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px}.calendar-settings textarea{width:100%;min-height:80px;font:inherit;padding:8px}.warning{color:#905316;font-size:13px}.small{font-size:13px;color:var(--muted)}.rowactions{display:flex;align-items:center;gap:8px}.rowactions span{flex:1}.plan{padding:13px 0;border-bottom:1px solid var(--line)}.plan:last-child{border:0}.plan strong{display:block;margin-bottom:7px}.plan textarea{display:block;width:100%;min-height:62px;resize:vertical;margin:5px 0 12px;font:inherit;padding:9px;border:1px solid #c2cbd9;border-radius:7px}.plan label{font-size:13px;font-weight:650;color:#536178}.notice{background:#eef3fa;border-left:4px solid #315a99;padding:12px 14px;border-radius:6px}.hidden{display:none!important}.pill{font-size:12px;font-weight:500;color:#5b6680;margin-left:6px}.other-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.other-heading .sectiontitle{margin-bottom:12px}.panel-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.panel-tools input[type=file]{max-width:100%;font-size:13px}.status{min-height:20px;font-size:13px;color:#245b40}footer{margin-top:28px;color:var(--muted);font-size:13px}@media(max-width:1100px){#teaching{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:750px){.panels,#teaching{grid-template-columns:1fr}.wrap{padding:14px 10px 50px}.toolbar{gap:6px}summary{font-size:16px}}
+.taskgroup{border-left:4px solid var(--group-color);padding:4px 6px;margin:8px 0;background:#f8f9fc;border-radius:5px}.taskgroup summary{padding:7px;font-size:14px;background:transparent}.group-tools,.grade-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}.grade-controls select,.grade-controls input,.grade-meta select,.grade-meta input{font:inherit;max-width:100%;padding:5px;border:1px solid #b9c4d6;border-radius:5px}.grade-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.grade-meta input[type=number]{width:65px}.na{background:#eef0f4;color:#778195}.grade-note{font-size:12px;color:#596579}.group-picker{font-size:12px;max-width:100%;width:100%}.task-text{display:block}.group-tools button{font-size:12px;padding:4px 6px}</style></head><body>
+<header><h1>To-Do Dashboard — School Calendar Edition</h1><p>Customizable task panels · Three everyday grading trackers · Grade submission · Rolling class plans</p></header>
+<main class="wrap">
+<div class="toolbar"><button id="expand">Open all panels</button><button id="collapse">Close all panels</button><span class="spacer"></span><button id="export" class="primary">Export backup (JSON)</button><label class="file-label" for="importfile">Import backup</label><input type="file" id="importfile" accept=".json,application/json" hidden><button id="reset" class="danger">Reset to original trial</button></div>
+<p class="hint">Drag tasks by the ⠿ handle to reorder or move between panels and groups. Add your own panels under Other task panels, or import tasks from a CSV in any panel. Changes save automatically in this browser. Export a backup to move your progress to another computer or share your current dashboard data. A GitHub Pages website does not automatically sync your browser changes back to GitHub.</p><div id="status" class="status" role="status" aria-live="polite"></div>
+<h2 class="sectiontitle">Teaching task panels</h2><div class="panels" id="teaching"></div>
+<div class="other-heading"><h2 class="sectiontitle">Other task panels</h2><button id="add-panel" class="primary" type="button">+ New task panel</button></div><div class="panels" id="other"></div>
+<h2 class="sectiontitle">Grading</h2>
+<details class="wide" id="daily-details" open><summary>Everyday grading <span class="pill">Three separate course trackers</span></summary><div class="inner">
+<details class="wide" open><summary>APP1/CM — 2A <span class="pill">Check off each grading item</span></summary><div class="inner"><div id="daily-app1"></div><form class="addline" data-add-course="app1"><input placeholder="Assignment or grading item" required aria-label="APP1/CM grading item"><button class="primary" type="submit">Add item</button></form></div></details>
+<details class="wide" open><summary>APP2/CEM — 2B <span class="pill">Check off each grading item</span></summary><div class="inner"><div id="daily-app2"></div><form class="addline" data-add-course="app2"><input placeholder="Assignment or grading item" required aria-label="APP2/CEM grading item"><button class="primary" type="submit">Add item</button></form></div></details>
+<details class="wide" open><summary>Freshman Physics <span class="pill">Graded + entered, by block</span></summary><div class="inner"><p class="small">Each block has two independent checkboxes: <strong>G</strong> = graded, <strong>E</strong> = entered in the gradebook.</p><div class="table-scroll"><table class="grade-table fresh-table"><thead><tr><th>Assignment / grading item</th><th>3A<br><span class="small">G / E</span></th><th>4A<br><span class="small">G / E</span></th><th>3B<br><span class="small">G / E</span></th><th>4B<br><span class="small">G / E</span></th></tr></thead><tbody id="daily-body"></tbody></table></div><form id="add-grade" class="addline"><input id="grade-name" aria-label="New Freshman grading assignment" placeholder="New assignment or grading item" required><button class="primary" type="submit">Add grading row</button></form></div></details>
+</div></details>
+<details class="wide" id="submit-details"><summary>Grade submission <span class="pill">Open when grades are due</span></summary><div class="inner"><p class="small">This grid is separate from everyday grading. The checklist is saved between grading periods; use “Clear submission checks” to begin a new one.</p><div class="table-scroll"><table class="grade-table"><thead><tr><th>Submission step</th><th>2A</th><th>3A</th><th>4A</th><th>2B</th><th>3B</th><th>4B</th></tr></thead><tbody id="submit-body"></tbody></table></div><div class="addline"><button id="clear-submit" type="button">Clear submission checks</button></div><div class="task"><input type="checkbox" id="wr-cutoff"><label class="task-text" for="wr-cutoff">Choose WR score cutoffs (all classes)</label></div></div></details>
+<h2 class="sectiontitle">Class plans</h2><details class="wide" id="plans-details" open><summary>Upcoming classes <span class="pill">Dates roll forward automatically</span></summary><div class="inner"><p class="small">Shows the next six scheduled A/B school days from your uploaded school calendar. Plans stay attached to their dates and roll off the upcoming view after the day passes.</p><div id="plans-body"></div><div class="notice small">School calendar loaded from your CSV: August 25, 2026 through May 2027. A/B days and non-school days are determined from the supplied calendar, not estimated. To revise the school calendar, ask me to update the HTML using a new CSV.</div></div></details>
+<details class="wide" id="notes-details"><summary>Notes / parked items</summary><div class="inner"><textarea id="notes" style="width:100%;min-height:110px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px" aria-label="Notes and parked items"></textarea></div></details>
+<footer>Trial 7 · The original ChatGPT master list is not changed by this webpage. Avoid storing student names or sensitive records in a public GitHub repository.</footer></main>
+<script>
+'use strict';
+const KEY='physics-todo-dashboard-v1';
+const CLASSES=['2A','3A','4A','2B','3B','4B'];const FRESH=['3A','4A','3B','4B'];
+const SUBMISSION=['Grade paper things','Grade Schoology things','Sync grades with IC','Verify grades','Make comments','Submit grades with comments','Find WR score','Submit WR score'];
+const makePanel=(id,name,group,labels,starred=[])=>({id,name,group,open:true,tasks:labels.map((label,i)=>({id:id+'-'+i,text:label,done:false,star:starred.includes(i)}))});
+function initial(){return {version:1,panels:[...['app1','app2','fresh','all','school','home'].map((id,i)=>makePanel(id,['APP1/CM — 2A','APP2/CEM — 2B','Freshman Physics','All Classes','Other School','Personal / Home'][i],i<4?'teaching':'other',['Task 1','Task 2']))],daily:[{id:'sample-f',name:'Assignment A',checks:{}}],courseDaily:{app1:[{id:'sample-1',name:'Assignment A',done:false}],app2:[{id:'sample-2',name:'Assignment B',done:false}]},skipDates:[],submission:{},wrCutoff:false,plans:[],notes:'Note',sections:{daily:true,submission:false,plans:true,notes:false}}}
+const CURRENT_BACKUP=initial();
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(CURRENT_BACKUP)}catch{data=structuredClone(CURRENT_BACKUP)}
+if(!data.courseDaily)data.courseDaily={app1:[],app2:[]};if(!data.skipDates)data.skipDates=[];if(Array.isArray(data.plans)){for(const p of data.plans){if(!p.date){const m={tue:'2026-10-27',wed:'2026-10-28',thu:'2026-10-29'};p.date=m[p.id]||null}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));status('Saved in this browser')}catch{status('Browser storage unavailable. Export a backup to keep changes.')}}
+let statusTimer;function status(s){document.getElementById('status').textContent=s;clearTimeout(statusTimer);statusTimer=setTimeout(()=>document.getElementById('status').textContent='',3500)}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function btn(label,cls,fn,title){const b=el('button',cls,label);b.type='button';if(title)b.title=title;b.addEventListener('click',fn);return b}
+// A task is identified by its unique ID, so moving it retains its text, star and completion state.
+let activeTaskDrag=null;
+let expandDropTimer=null;
+function locateTask(id){for(const panel of data.panels){const index=panel.tasks.findIndex(t=>t.id===id);if(index!==-1)return {panel,index,task:panel.tasks[index]}}return null}
+function moveTaskToPanel(sourceId,destinationPanel,targetId=null,after=false){
+  const source=locateTask(sourceId);
+  if(!source||!destinationPanel|| (targetId===sourceId))return false;
+  let insertAt=targetId===null?destinationPanel.tasks.length:destinationPanel.tasks.findIndex(t=>t.id===targetId);
+  if(insertAt<0)return false;
+  if(source.panel===destinationPanel && source.index<insertAt)insertAt--;
+  if(targetId!==null && after)insertAt++;
+  if(source.panel===destinationPanel && insertAt===source.index && (!targetId || source.task.groupId===destinationPanel.tasks.find(t=>t.id===targetId)?.groupId))return false;
+  const target=destinationPanel.tasks.find(t=>t.id===targetId);if(target)source.task.groupId=target.groupId||null;else if(source.panel!==destinationPanel)source.task.groupId=null;
+  source.panel.tasks.splice(source.index,1);
+  destinationPanel.tasks.splice(insertAt,0,source.task);
+  return true;
+}
+function dragId(e){return activeTaskDrag || (e.dataTransfer&&e.dataTransfer.getData('text/plain')) || null}
+function clearDragHints(){
+  clearTimeout(expandDropTimer);expandDropTimer=null;
+  document.querySelectorAll('.drop-before,.drop-after,.panel-drop-target,.dragging').forEach(x=>x.classList.remove('drop-before','drop-after','panel-drop-target','dragging'));
+}
+function finishTaskDrop(e,panel,targetId=null,after=false){
+  e.preventDefault();e.stopPropagation();
+  const id=dragId(e);
+  clearDragHints();activeTaskDrag=null;
+  if(id&&moveTaskToPanel(id,panel,targetId,after)){renderPanels();save();status('Task moved to '+panel.name)}
+}
+function attachDrag(handle,row,panel,item){
+  handle.draggable=true;
+  handle.addEventListener('dragstart',e=>{
+    activeTaskDrag=item.id;
+    e.dataTransfer.setData('text/plain',item.id);
+    e.dataTransfer.effectAllowed='move';
+    row.classList.add('dragging');
+  });
+  handle.addEventListener('dragend',()=>{activeTaskDrag=null;clearDragHints()});
+  row.addEventListener('dragover',e=>{
+    if(!activeTaskDrag||activeTaskDrag===item.id)return;
+    e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='move';
+    const after=e.clientY>row.getBoundingClientRect().top+row.offsetHeight/2;
+    row.classList.toggle('drop-after',after);row.classList.toggle('drop-before',!after);
+  });
+  row.addEventListener('dragleave',e=>{
+    if(!row.contains(e.relatedTarget))row.classList.remove('drop-before','drop-after');
+  });
+  row.addEventListener('drop',e=>{
+    if(!activeTaskDrag)return;
+    const after=e.clientY>row.getBoundingClientRect().top+row.offsetHeight/2;
+    finishTaskDrop(e,panel,item.id,after);
+  });
+}
+function attachPanelDrop(details,body,panel){
+  // Drop on an empty panel, below its last task, or on the heading.
+  const summary=details.querySelector('summary');
+  details.addEventListener('dragover',e=>{
+    if(!activeTaskDrag)return;
+    e.preventDefault();e.dataTransfer.dropEffect='move';
+    details.classList.add('panel-drop-target');
+    if(!details.open && !expandDropTimer){
+      expandDropTimer=setTimeout(()=>{
+        expandDropTimer=null;
+        if(activeTaskDrag&&!details.open){details.open=true;panel.open=true;save()}
+      },650);
+    }
+  });
+  details.addEventListener('dragleave',e=>{
+    if(!details.contains(e.relatedTarget)){
+      details.classList.remove('panel-drop-target');
+      clearTimeout(expandDropTimer);expandDropTimer=null;
+    }
+  });
+  details.addEventListener('drop',e=>{
+    if(!activeTaskDrag)return;
+    // Row handlers process precise insertion points first.
+    finishTaskDrop(e,panel);
+  });
+  summary.title='Drop a task here to move it into this panel';
+}
+function parseTaskCSV(source){
+  // RFC4180-style quoting, including commas and line breaks within quoted fields.
+  const rows=[];let row=[],cell='',quoted=false;
+  source=source.replace(/^\uFEFF/,'');
+  for(let i=0;i<source.length;i++){
+    const ch=source[i];
+    if(ch==='"'){if(quoted&&source[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+    else if(ch===','&&!quoted){row.push(cell);cell=''}
+    else if((ch==='\n'||ch==='\r')&&!quoted){row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';if(ch==='\r'&&source[i+1]==='\n')i++}
+    else cell+=ch;
+  }
+  if(quoted)throw Error('Unclosed quotation mark in CSV');
+  row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
+  if(!rows.length)return [];
+  const header=rows[0].map(x=>x.trim().toLowerCase());
+  const textCol=header.findIndex(x=>['task','tasks','task name','name','description'].includes(x));
+  const doneCol=header.findIndex(x=>['done','completed','complete'].includes(x));
+  const starCol=header.findIndex(x=>['star','priority','starred'].includes(x));
+  const hasHeader=textCol>=0;const index=hasHeader?textCol:0;
+  const yes=v=>/^(true|yes|y|1|x|checked)$/i.test((v||'').trim());
+  return rows.slice(hasHeader?1:0).map(r=>({text:(r[index]||'').trim(),done:doneCol>=0&&yes(r[doneCol]),star:starCol>=0&&yes(r[starCol]),groupName:(r[header.indexOf('group')]||'').trim()})).filter(x=>x.text);
+}
+const palette=['#4385ce','#9570cc','#419b78','#c58b32','#bd647c','#8493a7','#388d9b'];
+function groups(p){return p.groups||(p.groups=[])}
+function ensureGroup(p,name){let g=groups(p).find(g=>g.name.toLowerCase()===name.toLowerCase());if(!g){g={id:crypto.randomUUID(),name,color:palette[groups(p).length%palette.length],open:true};groups(p).push(g)}return g}
+function groupDrop(node,p,g){node.addEventListener('dragover',e=>{if(activeTaskDrag){e.preventDefault();e.stopPropagation()}});node.addEventListener('drop',e=>{if(!activeTaskDrag)return;e.preventDefault();e.stopPropagation();const id=activeTaskDrag,src=locateTask(id);if(!src)return;moveTaskToPanel(id,p);src.task.groupId=g?.id||null;activeTaskDrag=null;clearDragHints();renderPanels();save()})}
+function migrate(){for(const p of data.panels){if(!p.groups){p.groups=[];if(p.id==='fresh')for(const t of p.tasks){const m=t.text.match(/Lesson ([345])/i);const n=m?'Lesson '+m[1]:/grading|ungraded/i.test(t.text)?'Grading':null;if(n)t.groupId=ensureGroup(p,n).id}}}for(const [items,fresh] of [[data.daily,true],[data.courseDaily.app1,false],[data.courseDaily.app2,false]])for(const t of items){if(t.speed!==undefined)continue;let n=t.name;const q=n.match(/^(\d+)\s+/);t.qty=q?Number(q[1]):null;if(q)n=n.slice(q[0].length);const m=n.match(/\s*-\s*(Quick|Slow)\b/i);t.speed=m?m[1].toLowerCase():'';let tail=m?n.slice(m.index+m[0].length).trim():'';if(m)n=n.slice(0,m.index).trim();const block=tail.match(/^\((3A|4A|3B|4B)\)$/);if(fresh)t.blocks=block?[block[1]]:[...FRESH];t.note=block?'':tail;t.name=n}}
+function renderPanels(){migrate();
+  for(const group of ['teaching','other']){
+    const root=document.getElementById(group);root.replaceChildren();
+    for(const p of data.panels.filter(x=>x.group===group)){
+      const d=el('details','panel');d.open=p.open!==false;
+      d.addEventListener('toggle',()=>{p.open=d.open;save()});
+      d.append(el('summary','',p.name));const body=el('div','panel-body');
+      const containers=new Map();for(const g of groups(p)){const gd=el('details','taskgroup');gd.style.setProperty('--group-color',g.color);gd.open=g.open!==false;gd.ontoggle=()=>{g.open=gd.open;save()};gd.append(el('summary','',g.name+' · '+p.tasks.filter(t=>t.groupId===g.id&&t.done).length+'/'+p.tasks.filter(t=>t.groupId===g.id).length));const gt=el('div','group-tools');const color=el('select');for(const c of palette){const o=el('option','', ['Blue','Purple','Green','Gold','Rose','Gray','Teal'][palette.indexOf(c)]);o.value=c;color.append(o)}color.value=g.color;color.onchange=()=>{g.color=color.value;renderPanels();save()};gt.append(color,btn('Rename','',()=>{const n=prompt('Group name',g.name);if(n?.trim()){g.name=n.trim();renderPanels();save()}}),btn('Remove group','',()=>{if(confirm('Remove group but keep its tasks?')){p.groups=p.groups.filter(x=>x!==g);p.tasks.forEach(t=>{if(t.groupId===g.id)t.groupId=null});renderPanels();save()}}));gd.append(gt);const list=el('div');gd.append(list);groupDrop(gd,p,g);containers.set(g.id,list);body.append(gd)}const ungrouped=el('div');if(groups(p).length){ungrouped.append(el('p','small','Ungrouped tasks'));groupDrop(ungrouped,p,null)}body.append(ungrouped);
+      for(const t of p.tasks){
+        const r=el('div','task'+(t.done?' done':''));
+        const handle=el('button','drag-handle','⠿');handle.type='button';handle.title='Drag to reorder or move to another panel';handle.setAttribute('aria-label','Drag to reorder or move '+t.text+' to another panel');
+        attachDrag(handle,r,p,t);
+        const check=el('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label','Complete '+t.text);
+        check.addEventListener('change',()=>{t.done=check.checked;r.classList.toggle('done',t.done);save();renderPanels()});
+        const span=el('span','task-text',t.text);
+        const star=btn(t.star?'★':'☆','iconbtn star'+(t.star?' on':''),()=>{t.star=!t.star;star.textContent=t.star?'★':'☆';star.classList.toggle('on',t.star);star.setAttribute('aria-label',(t.star?'Remove':'Add')+' priority: '+t.text);save()},'Toggle red priority star');
+        star.setAttribute('aria-label',(t.star?'Remove':'Add')+' priority: '+t.text);
+        const edit=btn('✎','iconbtn editbtn',()=>{const val=prompt('Edit task:',t.text);if(val!==null&&val.trim()){t.text=val.trim();renderPanels();save()}},'Edit task');
+        const del=btn('×','iconbtn deletebtn',()=>{if(confirm('Remove this task?\n'+t.text)){p.tasks=p.tasks.filter(x=>x.id!==t.id);renderPanels();save()}},'Remove task');
+        const picker=el('select','group-picker');picker.setAttribute('aria-label','Task group');const none=el('option','','No group');none.value='';picker.append(none);for(const g of groups(p)){const o=el('option','',g.name);o.value=g.id;picker.append(o)}picker.value=t.groupId||'';picker.onchange=()=>{t.groupId=picker.value||null;renderPanels();save()};if(groups(p).length)span.append(picker);r.append(handle,check,span,star,edit,del);(containers.get(t.groupId)||ungrouped).append(r);
+      }
+      const form=el('form','addline');const input=el('input');input.placeholder='Add a task…';input.required=true;input.setAttribute('aria-label','Add task to '+p.name);
+      const add=el('button','primary','Add');add.type='submit';form.append(input,add);
+      form.addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;p.tasks.push({id:'task-'+crypto.randomUUID(),text:v,done:false,star:false});renderPanels();save()});
+      body.append(form);
+      const tools=el('div','panel-tools');
+      const fileLabel=el('label','file-label','Import tasks from CSV');
+      const file=el('input');file.type='file';file.accept='.csv,text/csv';file.style.display='none';fileLabel.append(file);
+      file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;try{
+        const tasks=parseTaskCSV(await f.text());if(!tasks.length)throw Error('No task names found. Use one task per row, or a CSV with a Task column.');
+        if(!confirm('Add '+tasks.length+' tasks to "'+p.name+'"? Existing tasks will be kept.'))return;
+        p.tasks.push(...tasks.map(t=>({id:'task-'+crypto.randomUUID(),...t,groupId:t.groupName?ensureGroup(p,t.groupName).id:null})));
+        renderPanels();save();status('Imported '+tasks.length+' tasks into '+p.name);
+      }catch(err){alert('Could not import CSV: '+err.message)}finally{file.value=''}});
+      tools.append(fileLabel,btn('+ New group','',()=>{const n=prompt('Group name');if(n?.trim()){ensureGroup(p,n.trim());renderPanels();save()}}));
+      if(p.group==='other'&&p.custom){
+        tools.append(btn('Rename panel','',()=>{const name=prompt('Panel name:',p.name);if(name&&name.trim()){p.name=name.trim();renderPanels();save()}},'Rename panel'));
+        tools.append(btn('Delete panel','danger',()=>{if(confirm('Delete panel "'+p.name+'" and all '+p.tasks.length+' tasks inside it? Export a backup first if you might need them.')){data.panels=data.panels.filter(x=>x.id!==p.id);renderPanels();save()}},'Delete panel and its tasks'));
+      }
+      body.append(tools);d.append(body);attachPanelDrop(d,body,p);root.append(d);
+    }
+  }
+}
+const views={app1:{},app2:{},fresh:{}};
+function complete(t,f){return f?t.blocks.every(b=>t.checks[b+'|graded']&&t.checks[b+'|entered']):t.done}
+function gradingControls(root,key,items){const v=views[key],f=key==='fresh';const bar=el('div','grade-controls');for(const [field,options] of [['sort',['Original order','Fewest items first','Most items first','Quick first','Slow first']],['filter',['All','Quick','Slow','Unspecified']],['completion',['All items','Incomplete only']]]){const sel=el('select');sel.setAttribute('aria-label',field);for(const x of options)sel.append(el('option','',x));sel.value=v[field]||options[0];sel.onchange=()=>{v[field]=sel.value;renderDaily()};bar.append(sel)}const pending=items.filter(t=>!complete(t,f));bar.append(el('span','small','Remaining: '+pending.reduce((n,t)=>n+(t.qty||0),0)+' known items · Quick: '+pending.filter(t=>t.speed==='quick').reduce((n,t)=>n+(t.qty||0),0)+' · Slow: '+pending.filter(t=>t.speed==='slow').reduce((n,t)=>n+(t.qty||0),0)));root.append(bar);return items.filter(t=>(!v.filter||v.filter==='All'||t.speed===(v.filter==='Unspecified'?'':v.filter.toLowerCase()))&&(v.completion!=='Incomplete only'||!complete(t,f))).sort((a,b)=>v.sort==='Fewest items first'?(a.qty??Infinity)-(b.qty??Infinity):v.sort==='Most items first'?(b.qty??-1)-(a.qty??-1):v.sort==='Quick first'?Number(b.speed==='quick')-Number(a.speed==='quick'):v.sort==='Slow first'?Number(b.speed==='slow')-Number(a.speed==='slow'):0)}
+function gradeMeta(t){const w=el('div','grade-meta');const q=el('input');q.type='number';q.min=0;q.step=1;q.placeholder='Qty';q.title='Total quantity';q.value=t.qty??'';q.onchange=()=>{t.qty=q.value===''?null:Math.max(0,Math.floor(Number(q.value)));save();renderDaily()};const sp=el('select');for(const [val,label] of [['','Unspecified'],['quick','Quick'],['slow','Slow']]){const o=el('option','',label);o.value=val;sp.append(o)}sp.value=t.speed;sp.onchange=()=>{t.speed=sp.value;save();renderDaily()};w.append(q,sp);return w}
+function gradeActions(t,items,f){const w=el('div','rowactions');w.append(el('span','',t.name),btn('✎','iconbtn editbtn',()=>{const n=prompt('Assignment name',t.name);if(n?.trim()){t.name=n.trim();save();renderDaily()}}),btn('×','iconbtn deletebtn',()=>{if(confirm('Remove '+t.name+'?')){items.splice(items.indexOf(t),1);save();renderDaily()}}));const note=el('div','grade-note',t.note||'');w.append(btn('Note','',()=>{const n=prompt('Grading note',t.note||'');if(n!==null){t.note=n;save();renderDaily()}}));if(f)w.append(btn('Blocks','',()=>{const n=prompt('Applicable blocks, separated by commas (3A, 4A, 3B, 4B)',t.blocks.join(', '));if(n!==null){const bs=FRESH.filter(b=>n.toUpperCase().split(/[ ,]+/).includes(b));if(!bs.length){alert('Choose at least one block.');return}t.blocks=bs;save();renderDaily()}}));const outer=el('div');outer.append(w,note);return outer}
+function renderCourseDaily(course){migrate();const root=document.getElementById('daily-'+course);root.replaceChildren();const items=data.courseDaily[course];for(const t of gradingControls(root,course,items)){const r=el('div','task'+(t.done?' done':''));const cb=el('input');cb.type='checkbox';cb.checked=!!t.done;cb.onchange=()=>{t.done=cb.checked;save();renderDaily()};const label=el('div','task-text');label.append(gradeActions(t,items,false));r.append(cb,label,gradeMeta(t));root.append(r)}}
+function renderDaily(){migrate();for(const c of ['app1','app2'])renderCourseDaily(c);const root=document.getElementById('daily-body');root.replaceChildren();let controls=document.getElementById('fresh-controls');if(!controls){controls=el('div');controls.id='fresh-controls';root.closest('.table-scroll').before(controls)}controls.replaceChildren();for(const t of gradingControls(controls,'fresh',data.daily)){t.checks=t.checks||{};const tr=el('tr',complete(t,true)?'finished':'');const td=el('td');td.append(gradeActions(t,data.daily,true),gradeMeta(t));tr.append(td);for(const b of FRESH){const cell=el('td');if(!t.blocks.includes(b)){cell.className='na';cell.textContent='—'}else{const pair=el('div','grade-pair');for(const [field,short] of [['graded','G'],['entered','E']]){const lab=el('label');const cb=el('input');cb.type='checkbox';const key=b+'|'+field;cb.checked=!!t.checks[key];cb.setAttribute('aria-label',t.name+' '+field+' '+b);cb.onchange=()=>{t.checks[key]=cb.checked;save();renderDaily()};lab.append(cb,el('span','',short));pair.append(lab)}cell.append(pair)}tr.append(cell)}root.append(tr)}}
+function renderSubmission(){const root=document.getElementById('submit-body');root.replaceChildren();for(const step of SUBMISSION){const tr=el('tr');tr.append(el('td','',step));for(const c of CLASSES){const td=el('td');const cb=el('input');cb.type='checkbox';const key=step+'|'+c;cb.checked=!!data.submission[key];cb.setAttribute('aria-label',step+' — '+c);cb.addEventListener('change',()=>{data.submission[key]=cb.checked;save()});td.append(cb);tr.append(td)}root.append(tr)}document.getElementById('wr-cutoff').checked=!!data.wrCutoff}
+function dateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function localDate(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)}
+const OFFICIAL_SCHOOL_DAYS={"2026-08-25":"A","2026-08-26":"B","2026-08-27":"A","2026-08-28":"B","2026-08-31":"A","2026-09-01":"B","2026-09-02":"A","2026-09-03":"B","2026-09-04":"A","2026-09-08":"B","2026-09-09":"A","2026-09-10":"B","2026-09-11":"A","2026-09-14":"B","2026-09-15":"A","2026-09-16":"B","2026-09-17":"A","2026-09-18":"B","2026-09-21":"A","2026-09-22":"B","2026-09-23":"A","2026-09-24":"B","2026-09-25":"A","2026-09-28":"B","2026-09-29":"A","2026-09-30":"B","2026-10-01":"A","2026-10-02":"B","2026-10-05":"A","2026-10-06":"B","2026-10-07":"A","2026-10-08":"B","2026-10-09":"A","2026-10-12":"B","2026-10-13":"A","2026-10-14":"B","2026-10-15":"A","2026-10-19":"B","2026-10-20":"A","2026-10-21":"B","2026-10-22":"A","2026-10-23":"B","2026-10-26":"A","2026-10-27":"B","2026-10-28":"A","2026-10-29":"B","2026-11-04":"A","2026-11-05":"B","2026-11-06":"A","2026-11-09":"B","2026-11-10":"A","2026-11-11":"B","2026-11-12":"A","2026-11-13":"B","2026-11-16":"A","2026-11-17":"B","2026-11-18":"A","2026-11-19":"B","2026-11-20":"A","2026-11-23":"B","2026-11-24":"A","2026-11-30":"B","2026-12-01":"A","2026-12-02":"B","2026-12-03":"A","2026-12-04":"B","2026-12-07":"A","2026-12-08":"B","2026-12-09":"A","2026-12-10":"B","2026-12-11":"A","2026-12-14":"B","2026-12-15":"A","2026-12-16":"B","2026-12-17":"A","2026-12-18":"B","2026-12-21":"A","2026-12-22":"B","2027-01-05":"A","2027-01-06":"B","2027-01-07":"A","2027-01-08":"B","2027-01-11":"A","2027-01-12":"B","2027-01-13":"A","2027-01-14":"B","2027-01-15":"A","2027-01-19":"B","2027-01-20":"A","2027-01-21":"B","2027-01-22":"A","2027-01-25":"B","2027-01-26":"A","2027-01-27":"B","2027-01-28":"A","2027-01-29":"B","2027-02-01":"A","2027-02-02":"B","2027-02-03":"A","2027-02-04":"B","2027-02-05":"A","2027-02-08":"B","2027-02-09":"A","2027-02-10":"B","2027-02-11":"A","2027-02-16":"B","2027-02-17":"A","2027-02-18":"B","2027-02-19":"A","2027-02-22":"B","2027-02-23":"A","2027-02-24":"B","2027-02-25":"A","2027-03-01":"B","2027-03-02":"A","2027-03-03":"B","2027-03-04":"A","2027-03-05":"B","2027-03-08":"A","2027-03-09":"B","2027-03-10":"A","2027-03-11":"B","2027-03-12":"A","2027-03-15":"B","2027-03-16":"A","2027-03-17":"B","2027-03-18":"A","2027-03-19":"B","2027-03-22":"A","2027-03-23":"B","2027-03-24":"A","2027-03-25":"B","2027-03-26":"A","2027-04-05":"B","2027-04-06":"A","2027-04-07":"B","2027-04-08":"A","2027-04-09":"B","2027-04-12":"A","2027-04-13":"B","2027-04-14":"A","2027-04-15":"B","2027-04-16":"A","2027-04-19":"B","2027-04-20":"A","2027-04-21":"B","2027-04-22":"A","2027-04-23":"B","2027-04-26":"A","2027-04-27":"B","2027-04-28":"A","2027-04-29":"B","2027-05-03":"A","2027-05-04":"B","2027-05-05":"A","2027-05-06":"B","2027-05-07":"A","2027-05-10":"B","2027-05-11":"A","2027-05-12":"B","2027-05-13":"A","2027-05-14":"B","2027-05-17":"A","2027-05-18":"B","2027-05-19":"A","2027-05-20":"B","2027-05-21":"A","2027-05-24":"B","2027-05-25":"A","2027-05-26":"B","2027-05-27":"A"};
+function schoolDates(count){const today=dateISO(new Date());return Object.entries(OFFICIAL_SCHOOL_DAYS).filter(([iso])=>iso>=today).slice(0,count).map(([iso,rotation])=>({iso,rotation}))}
+function renderPlans(){const root=document.getElementById('plans-body');root.replaceChildren();for(const day of schoolDates(6)){let record=data.plans.find(p=>p.date===day.iso);if(!record){record={date:day.iso,items:[]};data.plans.push(record)}const div=el('div','plan');const date=localDate(day.iso);div.append(el('strong','',date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' — '+day.rotation+' Day'));const expected=day.rotation==='A'?[['APP1/CM — 2A','app1'],['Freshman — 3A/4A','fresh']]:[['APP2/CEM — 2B','app2'],['Freshman — 3B/4B','fresh']];for(const [name,key] of expected){let item=record.items.find(x=>x.name===name);if(!item){item={name,text:''};record.items.push(item)}const label=el('label','',name);const ta=el('textarea');ta.value=item.text;ta.placeholder='To be determined';ta.setAttribute('aria-label',day.iso+' '+name);ta.addEventListener('input',()=>{item.text=ta.value;save()});div.append(label,ta)}root.append(div)}}
+function renderSections(){for(const [id,key] of [['daily-details','daily'],['submit-details','submission'],['plans-details','plans'],['notes-details','notes']]){const d=document.getElementById(id);d.open=!!data.sections[key];d.ontoggle=()=>{data.sections[key]=d.open;save()}}}
+function render(){renderPanels();renderDaily();renderSubmission();renderPlans();renderSections();document.getElementById('notes').value=data.notes||''}
+document.querySelectorAll('[data-add-course]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const course=form.dataset.addCourse;const input=form.querySelector('input');const name=input.value.trim();if(!name)return;data.courseDaily[course].push({id:'grade-'+crypto.randomUUID(),name,done:false});input.value='';renderCourseDaily(course);save()}));document.getElementById('add-grade').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('grade-name');const name=input.value.trim();if(!name)return;data.daily.push({id:'grade-'+crypto.randomUUID(),name,checks:{}});input.value='';renderDaily();save()});document.getElementById('wr-cutoff').addEventListener('change',e=>{data.wrCutoff=e.target.checked;save()});document.getElementById('notes').addEventListener('input',e=>{data.notes=e.target.value;save()});document.getElementById('clear-submit').addEventListener('click',()=>{if(confirm('Clear all grade-submission checkboxes for a new grading period?')){data.submission={};data.wrCutoff=false;renderSubmission();save()}});
+document.getElementById('add-panel').addEventListener('click',()=>{const name=prompt('Name for the new task panel:');if(!name||!name.trim())return;data.panels.push({id:'custom-'+crypto.randomUUID(),name:name.trim(),group:'other',custom:true,open:true,tasks:[]});renderPanels();save()});
+document.getElementById('expand').addEventListener('click',()=>{data.panels.forEach(p=>{p.open=true;groups(p).forEach(g=>g.open=true)});for(const k of Object.keys(data.sections))data.sections[k]=true;render();save()});document.getElementById('collapse').addEventListener('click',()=>{data.panels.forEach(p=>{p.open=false;groups(p).forEach(g=>g.open=false)});for(const k of Object.keys(data.sections))data.sections[k]=false;render();save()});
+document.getElementById('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='todo-dashboard-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Backup exported')});
+document.getElementById('importfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming||!Array.isArray(incoming.panels)||!Array.isArray(incoming.daily)||!Array.isArray(incoming.plans)||typeof incoming.submission!=='object'||!incoming.sections)throw Error('Invalid dashboard backup');if(!confirm('Replace the current browser dashboard with this imported backup?'))return;data=incoming;data.courseDaily=data.courseDaily||{app1:[],app2:[]};data.skipDates=data.skipDates||[];for(const p of data.plans){if(!p.date)p.date={tue:'2026-10-27',wed:'2026-10-28',thu:'2026-10-29'}[p.id]||null}render();save();status('Backup imported')}catch(err){alert('Could not import backup: '+err.message)}finally{e.target.value=''}});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset all tasks, grading, plans, and stars to the original trial? Export a backup first if you want to preserve changes.')){data=initial();render();save()}});
+render();
+</script></body></html>
